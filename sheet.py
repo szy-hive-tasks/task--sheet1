@@ -174,7 +174,8 @@ class Sheet:
         if isinstance(value, str):
             text = value.strip()
             if text.startswith("="):
-                resolve = lambda c, s=stack | {cell}: self._eval(c, s)
+                inner = stack | {cell}
+                resolve = lambda c: self._eval(c, inner)
                 return _Parser(_tokenize(text[1:]), resolve).parse()
             return float(text)
         return float(value)
